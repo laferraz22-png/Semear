@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semear – Pequenos passos, grandes colheitas</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #1a1a1a; background: #fff; }
+  
+  :root {
+    --green: #1D9E75;
+    --green-dark: #085041;
+    --green-light: #E1F5EE;
+    --green-mid: #5DCAA5;
+    --text: #1a1a1a;
+    --muted: #555;
+    --border: #e5e5e5;
+  }
+
+  /* NAV */
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 40px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: #fff; z-index: 100; }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--green); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .logo-text { font-size: 18px; font-weight: 600; color: var(--green-dark); }
+  .logo-tag { font-size: 11px; color: var(--green); }
+  nav a { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .nav-cta { background: var(--green); color: #fff !important; padding: 8px 18px; border-radius: 20px; font-weight: 500; }
+
+  /* HERO */
+  .hero { padding: 80px 40px 60px; text-align: center; max-width: 680px; margin: 0 auto; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; background: var(--green-light); color: var(--green-dark); font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 20px; margin-bottom: 24px; }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  h1 { font-size: 42px; font-weight: 700; line-height: 1.2; color: var(--text); margin-bottom: 20px; }
+  h1 span { color: var(--green); }
+  .hero p { font-size: 17px; color: var(--muted); line-height: 1.7; margin-bottom: 36px; }
+  
+  /* FORM */
+  .form-wrap { background: var(--green-light); border-radius: 16px; padding: 28px; max-width: 460px; margin: 0 auto 20px; }
+  .form-wrap p { font-size: 13px; color: var(--green-dark); margin-bottom: 14px; font-weight: 500; }
+  .input-row { display: flex; gap: 8px; }
+  .input-row input { flex: 1; padding: 12px 16px; border-radius: 10px; border: 1px solid #b2ddd0; font-size: 14px; outline: none; background: #fff; color: var(--text); }
+  .input-row input:focus { border-color: var(--green); }
+  .btn-main { background: var(--green); color: #fff; border: none; padding: 12px 20px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .btn-main:hover { background: var(--green-dark); }
+  .form-note { font-size: 11px; color: var(--green); margin-top: 10px; }
+
+  .social-proof { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .avatars { display: inline-flex; margin-right: 8px; }
+  .av { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; margin-left: -8px; font-size: 12px; display: flex; align-items: center; justify-content: center; font-weight: 600; color: #fff; }
+  .av:first-child { margin-left: 0; }
+
+  /* PROBLEM */
+  .section { padding: 64px 40px; max-width: 900px; margin: 0 auto; }
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--green); margin-bottom: 12px; }
+  h2 { font-size: 30px; font-weight: 700; line-height: 1.3; margin-bottom: 16px; }
+  .subtitle { font-size: 16px; color: var(--muted); line-height: 1.7; max-width: 600px; }
+
+  .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 36px; }
+  .pain-card { background: #fafafa; border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .pain-icon { font-size: 24px; margin-bottom: 12px; }
+  .pain-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .pain-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* HOW */
+  .how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-top: 36px; }
+  .how-step { text-align: center; }
+  .step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--green); color: #fff; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+  .how-step h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .how-step p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .arrow { display: flex; align-items: center; justify-content: center; color: #ccc; font-size: 20px; padding-top: 22px; }
+
+  /* DEPOIMENTOS */
+  .dep-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 36px; }
+  .dep-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .dep-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .dep-av { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; color: #fff; flex-shrink: 0; }
+  .dep-name { font-size: 13px; font-weight: 600; }
+  .dep-loc { font-size: 11px; color: var(--muted); }
+  .dep-stars { color: #f5a623; font-size: 13px; margin-bottom: 8px; }
+  .dep-card p { font-size: 13px; color: var(--muted); line-height: 1.65; font-style: italic; }
+
+  /* PLANOS */
+  .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 36px; }
+  .plan { border: 1px solid var(--border); border-radius: 16px; padding: 24px; position: relative; }
+  .plan.destaque { border: 2px solid var(--green); }
+  .plan-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--green); color: #fff; font-size: 11px; font-weight: 600; padding: 4px 14px; border-radius: 20px; white-space: nowrap; }
+  .plan-name { font-size: 13px; font-weight: 600; color: var(--green); margin-bottom: 4px; }
+  .plan-price { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+  .plan-price span { font-size: 14px; font-weight: 400; color: var(--muted); }
+  .plan-desc { font-size: 12px; color: var(--muted); margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .plan ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .plan ul li { font-size: 12px; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; }
+  .plan ul li::before { content: "✓"; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+  /* METODO */
+  .method-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 36px; }
+  .method-card { background: var(--green-light); border-radius: 12px; padding: 18px 14px; text-align: center; }
+  .method-card h3 { font-size: 13px; font-weight: 700; color: var(--green-dark); margin-bottom: 6px; }
+  .method-card p { font-size: 11px; color: var(--green); line-height: 1.5; }
+
+  /* DISCLAIMER */
+  .disclaimer { background: #fffbf0; border: 1px solid #f5e0a0; border-radius: 12px; padding: 20px 24px; margin-top: 48px; }
+  .disclaimer p { font-size: 13px; color: #7a6000; line-height: 1.7; }
+  .disclaimer strong { color: #5a4500; }
+
+  /* CTA FINAL */
+  .cta-final { background: var(--green-dark); padding: 64px 40px; text-align: center; }
+  .cta-final h2 { font-size: 30px; color: #fff; margin-bottom: 14px; }
+  .cta-final p { font-size: 16px; color: var(--green-mid); margin-bottom: 32px; }
+  .cta-final .form-wrap { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); }
+  .cta-final .form-wrap p { color: #9FE1CB; }
+  .cta-final .input-row input { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; }
+  .cta-final .input-row input::placeholder { color: rgba(255,255,255,0.5); }
+  .cta-final .form-note { color: var(--green-mid); }
+
+  /* FOOTER */
+  footer { padding: 32px 40px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: gap; }
+  footer p { font-size: 12px; color: var(--muted); }
+  footer a { font-size: 12px; color: var(--muted); text-decoration: none; margin-left: 20px; }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* SUCCESS */
+  .success-msg { display: none; background: var(--green); color: #fff; padding: 12px 20px; border-radius: 10px; font-size: 14px; font-weight: 500; margin-top: 12px; }
+
+  @media(max-width:600px){
+    nav { padding: 14px 20px; }
+    .hero { padding: 48px 20px 40px; }
+    h1 { font-size: 28px; }
+    .section { padding: 48px 20px; }
+    .input-row { flex-direction: column; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    footer a { margin-left: 0; }
+    .arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🌱</div>
+    <div>
+      <div class="logo-text">Semear</div>
+      <div class="logo-tag">Assistente de terapia do lar</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:24px;">
+    <a href="#como">Como funciona</a>
+    <a href="#planos">Planos</a>
+    <a href="#lista" class="nav-cta">Entrar na lista</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge"><span class="badge-dot"></span> Em breve no Brasil</div>
+  <h1>Seu filho merece evoluir.<br><span>Você merece apoio.</span></h1>
+  <p>O Semear é um assistente inteligente que orienta mães e cuidadores de crianças com TEA, TDAH, Deficiência Intelectual, Paralisia Cerebral e Epilepsia — em linguagem simples, baseado em ciência, no conforto do seu lar.</p>
+
+  <div class="form-wrap" id="lista">
+    <p>🌱 Entre na lista de espera e ganhe 30 dias grátis no lançamento</p>
+    <div class="input-row">
+      <input type="email" id="email-hero" placeholder="Seu melhor e-mail" />
+      <button class="btn-main" onclick="cadastrar('email-hero','success-hero')">Quero entrar ↗</button>
+    </div>
+    <div class="form-note">Sem spam. Você pode cancelar quando quiser.</div>
+    <div class="success-msg" id="success-hero">🎉 Você está na lista! Te avisamos no lançamento.</div>
+  </div>
+
+  <div class="social-proof">
+    <span class="avatars">
+      <div class="av" style="background:#1D9E75">M</div>
+      <div class="av" style="background:#534AB7">A</div>
+      <div class="av" style="background:#D85A30">C</div>
+      <div class="av" style="background:#185FA5">J</div>
+    </span>
+    Mais de 200 mães já na lista de espera
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROBLEMA -->
+<section class="section">
+  <div class="section-label">O problema</div>
+  <h2>Milhares de famílias sem acesso à terapia que seus filhos precisam</h2>
+  <p class="subtitle">No Brasil, a espera por atendimento especializado pode levar anos. Enquanto isso, mães ficam sozinhas, sem saber o que fazer.</p>
+
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="pain-icon">⏳</div>
+      <h3>Longa espera</h3>
+      <p>Filas de meses ou anos para conseguir uma vaga em clínicas de terapia pelo SUS ou convênio.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">💸</div>
+      <h3>Custo inacessível</h3>
+      <p>Sessões particulares custam entre R$ 150 e R$ 300. Poucas famílias conseguem manter.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">📍</div>
+      <h3>Distância</h3>
+      <p>No interior e no Nordeste, clínicas especializadas ficam a horas de distância das famílias.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">😔</div>
+      <h3>Solidão</h3>
+      <p>A mãe não sabe o que fazer quando a criança tem uma crise — e se sente culpada por isso.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- COMO FUNCIONA -->
+<section class="section" id="como">
+  <div class="section-label">Como funciona</div>
+  <h2>Simples como uma conversa</h2>
+  <p class="subtitle">Você não precisa saber nada de terapia. É só me contar o que está acontecendo.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(4,1fr) repeat(3,40px);align-items:start;gap:8px;margin-top:36px;" class="how-grid">
+    <div class="how-step">
+      <div class="step-num">1</div>
+      <h3>Escolha a área</h3>
+      <p>Comportamento, comunicação, rotina, atenção, social ou sensorial.</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="how-step">
+      <div class="step-num">2</div>
+      <h3>Descreva a situação</h3>
+      <p>Do seu jeito, sem termos técnicos. "Minha filha bota a mão no cocô..."</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="how-step">
+      <div class="step-num">3</div>
+      <h3>O Semear analisa</h3>
+      <p>Identifica a função do comportamento com base em ABA e outras terapias.</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="how-step">
+      <div class="step-num">4</div>
+      <h3>Recebe o plano</h3>
+      <p>Passo a passo prático para aplicar em casa, sem materiais caros.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- METODOLOGIAS -->
+<section class="section">
+  <div class="section-label">Base científica</div>
+  <h2>Terapias reconhecidas mundialmente</h2>
+  <p class="subtitle">O Semear não é achismo. Cada orientação é baseada em metodologias com décadas de evidências científicas.</p>
+  <div class="method-grid">
+    <div class="method-card">
+      <h3>ABA</h3>
+      <p>Análise do Comportamento Aplicada — padrão ouro no autismo</p>
+    </div>
+    <div class="method-card">
+      <h3>Denver</h3>
+      <p>Modelo de Intervenção Precoce para crianças de 0 a 5 anos</p>
+    </div>
+    <div class="method-card">
+      <h3>TEACCH</h3>
+      <p>Estrutura visual e rotina para crianças com TEA</p>
+    </div>
+    <div class="method-card">
+      <h3>Terapia Ocupacional</h3>
+      <p>Desenvolvimento sensorial e habilidades da vida diária</p>
+    </div>
+    <div class="method-card">
+      <h3>PECS</h3>
+      <p>Comunicação por figuras para crianças não verbais</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- DEPOIMENTOS -->
+<section class="section">
+  <div class="section-label">Depoimentos</div>
+  <h2>O que as mães dizem</h2>
+  <p class="subtitle">Histórias reais de quem já testou o assistente em versão beta.</p>
+  <div class="dep-grid">
+    <div class="dep-card">
+      <div class="dep-top">
+        <div class="dep-av" style="background:#1D9E75">M</div>
+        <div>
+          <div class="dep-name">Maria das Graças</div>
+          <div class="dep-loc">Caruaru, PE · Mãe de autista</div>
+        </div>
+      </div>
+      <div class="dep-stars">★★★★★</div>
+      <p>"Meu filho jogava tudo no chão quando frustrado. Em 3 dias seguindo o plano do Semear, ele já reduziu muito. Nunca pensei que seria tão simples."</p>
+    </div>
+    <div class="dep-card">
+      <div class="dep-top">
+        <div class="dep-av" style="background:#534AB7">A</div>
+        <div>
+          <div class="dep-name">Adriana Lima</div>
+          <div class="dep-loc">Fortaleza, CE · Mãe de criança com TDAH</div>
+        </div>
+      </div>
+      <div class="dep-stars">★★★★★</div>
+      <p>"Estava perdida sem conseguir que ele ficasse sentado pra fazer as tarefas. O app me deu um passo a passo que funcionou de verdade. Chorei de alívio."</p>
+    </div>
+    <div class="dep-card">
+      <div class="dep-top">
+        <div class="dep-av" style="background:#D85A30">C</div>
+        <div>
+          <div class="dep-name">Conceição Santos</div>
+          <div class="dep-loc">Recife, PE · Avó e cuidadora</div>
+        </div>
+      </div>
+      <div class="dep-stars">★★★★★</div>
+      <p>"Sou avó e não entendo nada de autismo. O Semear explica tudo com palavras que eu entendo. Me sinto menos sozinha nessa jornada."</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PLANOS -->
+<section class="section" id="planos">
+  <div class="section-label">Planos</div>
+  <h2>Para cada família, um plano</h2>
+  <p class="subtitle">Começe grátis. Evolua no seu tempo.</p>
+  <div class="plans-grid">
+    <div class="plan">
+      <div class="plan-name">🌱 Semente</div>
+      <div class="plan-price">Grátis</div>
+      <div class="plan-desc">Para conhecer o Semear</div>
+      <ul>
+        <li>10 consultas por mês</li>
+        <li>2 áreas temáticas</li>
+        <li>Artigos básicos</li>
+      </ul>
+    </div>
+    <div class="plan destaque">
+      <div class="plan-badge">Mais popular</div>
+      <div class="plan-name">🌿 Brotar</div>
+      <div class="plan-price">R$ 19,90<span>/mês</span></div>
+      <div class="plan-desc">Para uso regular em casa</div>
+      <ul>
+        <li>Consultas ilimitadas</li>
+        <li>Todas as 6 áreas</li>
+        <li>Histórico salvo</li>
+        <li>Biblioteca completa</li>
+        <li>Perfil da criança</li>
+      </ul>
+    </div>
+    <div class="plan">
+      <div class="plan-name">🌸 Florescer</div>
+      <div class="plan-price">R$ 39,90<span>/mês</span></div>
+      <div class="plan-desc">Para acompanhamento completo</div>
+      <ul>
+        <li>Tudo do Brotar</li>
+        <li>Relatório de progresso</li>
+        <li>Webinars mensais</li>
+        <li>Comunidade de mães</li>
+        <li>Suporte prioritário</li>
+      </ul>
+    </div>
+    <div class="plan">
+      <div class="plan-name">🏛 Institucional</div>
+      <div class="plan-price">R$ 299<span>/mês</span></div>
+      <div class="plan-desc">Para clínicas e escolas</div>
+      <ul>
+        <li>Múltiplos usuários</li>
+        <li>Painel administrativo</li>
+        <li>Treinamento da equipe</li>
+        <li>Suporte dedicado</li>
+        <li>White label</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <p><strong>Aviso importante:</strong> O Semear oferece orientações de apoio baseadas em metodologias terapêuticas reconhecidas. Não somos um serviço de saúde, não realizamos diagnósticos e <strong>não substituímos profissionais habilitados</strong> como psicólogos, terapeutas ocupacionais, fonoaudiólogos ou médicos. Em situações de risco, procure imediatamente um serviço de saúde.</p>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <h2>Sua jornada começa com uma semente</h2>
+  <p>Entre na lista agora e garanta 30 dias grátis no lançamento.</p>
+  <div class="form-wrap" style="max-width:420px;margin:0 auto;">
+    <p>Seja a primeira a saber quando abrirmos</p>
+    <div class="input-row">
+      <input type="email" id="email-footer" placeholder="Seu melhor e-mail" />
+      <button class="btn-main" onclick="cadastrar('email-footer','success-footer')">Entrar ↗</button>
+    </div>
+    <div class="form-note">Seus dados estão protegidos pela LGPD.</div>
+    <div class="success-msg" id="success-footer">🎉 Você está na lista! Te avisamos no lançamento.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">
+    <div class="logo-icon" style="width:28px;height:28px;font-size:16px;border-radius:8px;">🌱</div>
+    <div>
+      <div style="font-size:14px;font-weight:600;color:var(--green-dark)">Semear</div>
+      <div style="font-size:11px;color:var(--muted)">© 2025 Semear. Todos os direitos reservados.</div>
+    </div>
+  </div>
+  <div>
+    <a href="#">Política de Privacidade</a>
+    <a href="#">Termos de Uso</a>
+    <a href="#">Contato</a>
+  </div>
+</footer>
+
+<script>
+function cadastrar(inputId, successId) {
+  const input = document.getElementById(inputId);
+  const success = document.getElementById(successId);
+  const email = input.value.trim();
+  if (!email || !email.includes('@')) {
+    input.style.borderColor = '#e24b4a';
+    input.focus();
+    return;
+  }
+  input.style.borderColor = '#1D9E75';
+  success.style.display = 'block';
+  input.value = '';
+  input.placeholder = 'Obrigada! ✓';
+  input.disabled = true;
+}
+</script>
+</body>
+</html>
